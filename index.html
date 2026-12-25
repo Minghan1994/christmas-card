@@ -63,6 +63,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 var data = (function () { try { return { to: decodeURIComponent(location.hash.slice(1)).trim().slice(0, 60) }; } catch (e) { return { to: '' }; } })();
 addEventListener('hashchange', function () { location.reload(); });
 if (!data.to) { document.body.remove(); throw new Error('No name in the link'); }
+if (/^3d$/i.test(data.to)) data.to = '';
 var $ = function (id) { return document.getElementById(id); };
 function fillName() { $('dTo').textContent = data.to ? 'Dear ' + data.to + ',' : ''; }
 
